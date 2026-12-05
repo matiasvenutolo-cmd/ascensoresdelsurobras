@@ -6,7 +6,7 @@ export const SITE = {
   telefonoHref: '+541132736626',
   whatsapp: '541132736626',
   email: 'obras@ascensoresdelsur.com.ar',
-  direccion: 'Hernandarias N° 3161, Lanús Oeste, Prov. de Buenos Aires',
+  direccion: 'Hernandarias N° 3161, Lanús Oeste, Buenos Aires',
   aniosTrayectoria: 30,
   planta: 'Lanús',
   sucursal: 'Villa Gesell',
