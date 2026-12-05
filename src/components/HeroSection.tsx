@@ -34,17 +34,11 @@ export function HeroSection() {
             <strong>+{SITE.aniosTrayectoria}</strong>
             <span>Años en el sector</span>
           </div>
-          <div className="stat">
-            <strong>{SITE.coberturaAmba}</strong>
-            <span>Zona de cobertura</span>
-          </div>
-          <div className="stat stat-places">
-            <ul>
-              {SITE.coberturaCosta.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-            <span>Zona de cobertura</span>
+          <div className="stat stat-cobertura">
+            <strong>
+              {SITE.coberturaAmba} · {SITE.coberturaRegion}
+            </strong>
+            <span>Zona de cobertura · {SITE.coberturaCosta.join(' · ')}</span>
           </div>
         </div>
       </div>

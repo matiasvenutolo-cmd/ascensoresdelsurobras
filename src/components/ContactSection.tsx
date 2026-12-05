@@ -1,5 +1,4 @@
 import { SITE } from '@/data/site'
-import { OpenDrawerButton } from './ContactDrawer'
 import { WhatsappIcon } from './icons'
 
 export function ContactSection() {
@@ -22,12 +21,11 @@ export function ContactSection() {
               rel="noopener noreferrer"
             >
               <WhatsappIcon size={18} />
-              Contactar por WhatsApp
+              WhatsApp
             </a>
             <a className="btn btn-outline-blue" href={`mailto:${SITE.email}`}>
-              Escribir por correo
+              Correo
             </a>
-            <OpenDrawerButton className="btn btn-outline-blue">Enviar consulta</OpenDrawerButton>
           </div>
         </div>
         <aside className="contact-card">
@@ -44,10 +42,6 @@ export function ContactSection() {
           <div className="contact-row">
             <span>Planta industrial</span>
             <strong>{SITE.direccion}</strong>
-          </div>
-          <div className="contact-row">
-            <span>Cobertura</span>
-            <strong>{[SITE.coberturaAmba, ...SITE.coberturaCosta].join(' · ')}</strong>
           </div>
         </aside>
       </div>

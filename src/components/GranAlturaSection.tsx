@@ -1,6 +1,5 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { EDIFICIOS_ALTURA, ESTADO_LABEL, fachadaDe } from '@/data/edificiosAltura'
+import { EDIFICIOS_ALTURA } from '@/data/edificiosAltura'
+import { GaCard } from './GaCard'
 
 export function GranAlturaSection() {
   if (EDIFICIOS_ALTURA.length === 0) return null
@@ -21,15 +20,7 @@ export function GranAlturaSection() {
       </div>
       <div className="ga-grid">
         {EDIFICIOS_ALTURA.map((e) => (
-          <Link href={`/gran-altura/${e.slug}`} className="ga-card" key={e.slug}>
-            <Image src={fachadaDe(e)} alt={`Fachada de ${e.nombre}`} fill sizes="(max-width: 700px) 90vw, 30vw" style={{ objectFit: 'cover' }} />
-            {e.estado && <span className={`ga-estado ga-estado-${e.estado}`}>{ESTADO_LABEL[e.estado]}</span>}
-            <div className="ga-card-body">
-              <strong>{e.paradas} paradas</strong>
-              <h3>{e.nombre}</h3>
-              <span>{e.localidad}</span>
-            </div>
-          </Link>
+          <GaCard e={e} key={e.slug} />
         ))}
       </div>
     </section>

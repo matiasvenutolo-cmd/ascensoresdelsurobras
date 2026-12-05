@@ -40,7 +40,6 @@ export default function Home() {
               <div>
                 <div className="special-project-head">
                   <div className="special-project-kicker">Proyecto especial</div>
-                  <span className="special-project-tag">En construcción</span>
                 </div>
                 <p>El Papa León XIV usó un ascensor de nuestras obras en su visita a Argentina.</p>
               </div>

@@ -234,6 +234,14 @@ export const fotosEdificioDe = (e: EdificioAltura) =>
 export const fotosAscensoresDe = (e: EdificioAltura) =>
   Array.from({ length: e.fotosAscensores }, (_, i) => `/images/gran-altura/${e.slug}/ascensor-${i + 1}.jpg`)
 
+const NUMEROS: Record<string, number> = { un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 }
+
+/** Cantidad de ascensores según el resumen de la ficha ("Instalación de dos ascensores"). */
+export const cantidadAscensores = (e: EdificioAltura) => {
+  const palabra = e.equipo.resumen.match(/de (\w+) ascensor/)?.[1]
+  return palabra ? (NUMEROS[palabra] ?? Number(palabra)) : undefined
+}
+
 export const ESTADO_LABEL: Record<NonNullable<EdificioAltura['estado']>, string> = {
   terminado: 'Terminado',
   'en-obra': 'En obra',

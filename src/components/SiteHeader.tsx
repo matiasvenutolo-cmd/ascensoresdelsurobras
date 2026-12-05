@@ -15,18 +15,19 @@ const NAV = [
 export function SiteHeader() {
   const pathname = usePathname()
   const isHome = pathname === '/'
+  const sobreFoto = isHome || pathname.startsWith('/gran-altura/')
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    if (!isHome) return
+    if (!sobreFoto) return
     const onScroll = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()
     return () => window.removeEventListener('scroll', onScroll)
-  }, [isHome])
+  }, [sobreFoto])
 
   return (
-    <header className={`site-header${!isHome ? ' solid' : ''}${scrolled ? ' scrolled' : ''}`}>
+    <header className={`site-header${!sobreFoto ? ' solid' : ''}${scrolled ? ' scrolled' : ''}`}>
       <nav className="nav">
         <Link href="/" className="brand" aria-label={SITE.nombre}>
           <img src="/logo/ads-logo-hero.png" alt={SITE.nombre} />

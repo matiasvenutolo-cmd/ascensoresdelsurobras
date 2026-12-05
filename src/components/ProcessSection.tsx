@@ -79,19 +79,21 @@ export function ProcessSection() {
           <div className="engineering-facts">
             <div className="fact">
               <strong>{SITE.aniosTrayectoria}+</strong>
-              <span>Años de trayectoria sectorial</span>
+              <span>Años de trayectoria</span>
             </div>
             <div className="fact">
               <strong>{SITE.planta}</strong>
               <span>Planta industrial propia</span>
             </div>
             <div className="fact">
-              <strong>{SITE.coberturaAmba}</strong>
-              <span>{SITE.coberturaCosta.join(' · ')} · Zona de cobertura</span>
-            </div>
-            <div className="fact">
               <strong>360°</strong>
-              <span>Mirada desde proyecto a puesta en servicio</span>
+              <span>Del proyecto a la puesta en servicio</span>
+            </div>
+            <div className="fact fact-wide">
+              <strong>
+                {SITE.coberturaAmba} · {SITE.coberturaRegion}
+              </strong>
+              <span>Zona de cobertura · {SITE.coberturaCosta.join(' · ')}</span>
             </div>
           </div>
         </div>

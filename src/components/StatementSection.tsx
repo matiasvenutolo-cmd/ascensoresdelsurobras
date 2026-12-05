@@ -7,6 +7,13 @@ const PILARES = [
   { num: '06', titulo: 'Continuidad', texto: 'Una relación de trabajo pensada más allá de la instalación del equipo.' },
 ]
 
+const POSTVENTA = [
+  { titulo: 'Instalación', texto: 'Montaje del equipo en obra.' },
+  { titulo: 'Puesta en marcha', texto: 'Pruebas y entrega del equipo funcionando.' },
+  { titulo: 'Garantía de 1 año', texto: 'Respaldo durante el primer año.', destacado: true },
+  { titulo: 'Servicio postventa', texto: 'Seguimos presentes después de la entrega.', destacado: true },
+]
+
 export function StatementSection() {
   return (
     <section className="section statement" id="empresa">
@@ -37,20 +44,18 @@ export function StatementSection() {
         ))}
       </div>
       <div className="after-sale" aria-label="Más allá de la instalación">
-        <div className="after-sale-label">Más allá de la instalación</div>
+        <div className="after-sale-head">
+          <div className="after-sale-label">Más allá de la instalación</div>
+          <p>Acompañamos cada equipo también después de la entrega.</p>
+        </div>
         <ol className="after-sale-steps">
-          <li>
-            <span>Instalación</span>
-          </li>
-          <li>
-            <span>Puesta en marcha</span>
-          </li>
-          <li className="hl">
-            <span>Garantía de 1 año</span>
-          </li>
-          <li className="hl">
-            <span>Servicio postventa</span>
-          </li>
+          {POSTVENTA.map((p, i) => (
+            <li className={p.destacado ? 'hl' : undefined} key={p.titulo}>
+              <span className="after-sale-n">{String(i + 1).padStart(2, '0')}</span>
+              <strong>{p.titulo}</strong>
+              <small>{p.texto}</small>
+            </li>
+          ))}
         </ol>
       </div>
     </section>

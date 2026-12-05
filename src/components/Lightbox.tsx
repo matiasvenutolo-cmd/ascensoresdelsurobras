@@ -4,14 +4,20 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { CloseIcon } from './icons'
 
+const SIZES = {
+  grid: '(max-width: 900px) 50vw, 25vw',
+  mosaic: '(max-width: 700px) 80vw, 45vw',
+  strip: '(max-width: 700px) 75vw, 360px',
+}
+
 export function Lightbox({
   photos,
   titulo,
-  vertical = false,
+  variant = 'grid',
 }: {
   photos: string[]
   titulo: string
-  vertical?: boolean
+  variant?: 'grid' | 'mosaic' | 'strip'
 }) {
   const [index, setIndex] = useState<number | null>(null)
   const touchStartX = useRef<number | null>(null)
@@ -37,7 +43,7 @@ export function Lightbox({
 
   return (
     <>
-      <div className={`detail-gallery${vertical ? ' detail-gallery-vertical' : ''}`}>
+      <div className={`detail-gallery detail-gallery-${variant}`}>
         {photos.map((src, i) => (
           <button
             key={src}
@@ -50,7 +56,7 @@ export function Lightbox({
               src={src}
               alt={`${titulo} — foto ${i + 1}`}
               fill
-              sizes="(max-width: 900px) 50vw, 25vw"
+              sizes={SIZES[variant]}
               style={{ objectFit: 'cover' }}
               priority={i === 0}
             />
