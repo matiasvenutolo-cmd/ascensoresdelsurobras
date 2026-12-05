@@ -17,24 +17,21 @@ export function ObrasTerminadas() {
             <div className="ot-subtipos">
               {categorias.map((c) => {
                 const obras = TRABAJOS.filter((t) => t.categorias.includes(c.slug))
+                if (obras.length === 0) return null
                 return (
                   <div className="ot-subtipo" key={c.slug}>
                     <div className="ot-subtipo-head">
                       <h4>{c.nombre}</h4>
                       <p>{c.descripcion}</p>
                     </div>
-                    {obras.length > 0 ? (
-                      <div className="ot-rail">
-                        {obras.map((o) => (
-                          <Link href={`/trabajos/${o.slug}`} className="ot-photo" key={o.slug}>
-                            <Image src={portadaDe(o, c.slug)} alt={o.titulo} fill sizes="170px" style={{ objectFit: 'cover' }} />
-                            <span>{o.titulo}</span>
-                          </Link>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="ot-pending">Próximamente, ejemplos de obra para esta tipología.</p>
-                    )}
+                    <div className="ot-rail">
+                      {obras.map((o) => (
+                        <Link href={`/trabajos/${o.slug}`} className="ot-photo" key={o.slug}>
+                          <Image src={portadaDe(o, c.slug)} alt={o.titulo} fill sizes="170px" style={{ objectFit: 'cover' }} />
+                          <span>{o.titulo}</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 )
               })}

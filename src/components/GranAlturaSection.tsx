@@ -15,15 +15,15 @@ export function GranAlturaSection() {
           </h2>
         </div>
         <div className="section-copy">
-          Nos estamos consolidando como el único proveedor para edificios de gran altura. Entrá a cada edificio para
-          ver su fachada y los ascensores instalados.
+          Nos estamos consolidando como el único proveedor para edificios de gran altura. Entrá a cada uno para ver el
+          edificio y los ascensores instalados.
         </div>
       </div>
       <div className="ga-grid">
         {EDIFICIOS_ALTURA.map((e) => (
           <Link href={`/gran-altura/${e.slug}`} className="ga-card" key={e.slug}>
             <Image src={fachadaDe(e)} alt={`Fachada de ${e.nombre}`} fill sizes="(max-width: 700px) 90vw, 30vw" style={{ objectFit: 'cover' }} />
-            <span className={`ga-estado ga-estado-${e.estado}`}>{ESTADO_LABEL[e.estado]}</span>
+            {e.estado && <span className={`ga-estado ga-estado-${e.estado}`}>{ESTADO_LABEL[e.estado]}</span>}
             <div className="ga-card-body">
               <strong>{e.paradas} paradas</strong>
               <h3>{e.nombre}</h3>

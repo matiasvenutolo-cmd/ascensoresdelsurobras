@@ -1,12 +1,18 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Footer } from '@/components/Footer'
 import { WhatsappFloat } from '@/components/WhatsappFloat'
 import { Lightbox } from '@/components/Lightbox'
-import { EDIFICIOS_ALTURA, ESTADO_LABEL, edificioPorSlug, fachadaDe, fotosAscensoresDe } from '@/data/edificiosAltura'
+import { FichaCard } from '@/components/FichaCard'
+import {
+  EDIFICIOS_ALTURA,
+  ESTADO_LABEL,
+  edificioPorSlug,
+  fotosAscensoresDe,
+  fotosEdificioDe,
+} from '@/data/edificiosAltura'
 
 export const dynamicParams = false
 
@@ -20,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!e) return { title: 'Edificio no encontrado — ADS Ascensores del Sur' }
   return {
     title: `${e.nombre} — Gran altura — ADS Ascensores del Sur`,
-    description: `${e.direccion}, ${e.localidad} — ${e.paradas} paradas · ${ESTADO_LABEL[e.estado]}`,
+    description: `${e.direccion}, ${e.localidad} — ${e.equipo.resumen}, ${e.paradas} paradas`,
   }
 }
 
@@ -29,7 +35,7 @@ export default async function EdificioAlturaDetalle({ params }: { params: Promis
   const e = edificioPorSlug(slug)
   if (!e) notFound()
 
-  const fotos = fotosAscensoresDe(e)
+  const ascensores = fotosAscensoresDe(e)
 
   return (
     <>
@@ -45,34 +51,29 @@ export default async function EdificioAlturaDetalle({ params }: { params: Promis
         </p>
         <div className="detail-tags">
           <span className="detail-tag">{e.paradas} paradas</span>
-          <span className={`detail-tag ga-tag-${e.estado}`}>{ESTADO_LABEL[e.estado]}</span>
+          {e.estado && <span className="detail-tag">{ESTADO_LABEL[e.estado]}</span>}
         </div>
       </div>
 
-      <div className="ga-fachada">
-        <Image src={fachadaDe(e)} alt={`Fachada de ${e.nombre}`} fill sizes="(max-width: 1200px) 100vw, 1180px" priority style={{ objectFit: 'cover' }} />
-      </div>
+      <section className="equipo-block">
+        <div className="equipo-head">
+          <div className="ficha-num">EL EDIFICIO</div>
+        </div>
+        <Lightbox photos={fotosEdificioDe(e)} titulo={`${e.nombre} — edificio`} vertical />
+      </section>
 
-      {fotos.length > 0 && (
+      {ascensores.length > 0 && (
         <section className="equipo-block">
           <div className="equipo-head">
             <div className="ficha-num">ASCENSORES INSTALADOS</div>
           </div>
-          <Lightbox photos={fotos} titulo={e.nombre} />
+          <Lightbox photos={ascensores} titulo={`${e.nombre} — ascensores`} />
         </section>
       )}
 
-      {e.equipos && e.equipos.length > 0 && (
-        <div className="detail-ficha">
-          {e.equipos.map((eq, i) => (
-            <div className="ficha-card" key={i}>
-              <div className="ficha-num">{String(i + 1).padStart(2, '0')} / EQUIPO</div>
-              <h4>{eq.resumen}</h4>
-              {eq.detalle && <p>{eq.detalle}</p>}
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="detail-ficha detail-ficha-single">
+        <FichaCard eq={e.equipo} />
+      </div>
 
       <div className="detail-end" />
       <Footer />

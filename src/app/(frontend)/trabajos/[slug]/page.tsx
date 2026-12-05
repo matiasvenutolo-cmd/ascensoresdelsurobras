@@ -5,7 +5,8 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { Footer } from '@/components/Footer'
 import { WhatsappFloat } from '@/components/WhatsappFloat'
 import { Lightbox } from '@/components/Lightbox'
-import { TRABAJOS, trabajoPorSlug, fotosDe, fotoDe, type Equipo } from '@/data/trabajos'
+import { FichaCard } from '@/components/FichaCard'
+import { TRABAJOS, trabajoPorSlug, fotosDe, fotoDe } from '@/data/trabajos'
 import { categoriaPorSlug } from '@/data/categorias'
 
 export function generateStaticParams() {
@@ -103,32 +104,3 @@ export default async function TrabajoDetalle({ params }: { params: Promise<{ slu
   )
 }
 
-function FichaCard({ eq, num }: { eq: Equipo; num?: number }) {
-  return (
-    <div className="ficha-card">
-      {num !== undefined && <div className="ficha-num">{String(num).padStart(2, '0')} / EQUIPO</div>}
-      <h4>{eq.resumen}</h4>
-      <div className="ficha-stats">
-        {eq.cargaUtilKg && (
-          <div className="ficha-stat">
-            <b>{eq.cargaUtilKg}</b>
-            <span>kg</span>
-          </div>
-        )}
-        {eq.paradas && (
-          <div className="ficha-stat">
-            <b>{eq.paradas}</b>
-            <span>paradas</span>
-          </div>
-        )}
-        {eq.velocidadMpm && (
-          <div className="ficha-stat">
-            <b>{eq.velocidadMpm}</b>
-            <span>mpm</span>
-          </div>
-        )}
-      </div>
-      {eq.detalle && <p>{eq.detalle}</p>}
-    </div>
-  )
-}

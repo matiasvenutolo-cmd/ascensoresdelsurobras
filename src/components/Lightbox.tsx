@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { CloseIcon } from './icons'
 
-export function Lightbox({ photos, titulo }: { photos: string[]; titulo: string }) {
+export function Lightbox({
+  photos,
+  titulo,
+  vertical = false,
+}: {
+  photos: string[]
+  titulo: string
+  vertical?: boolean
+}) {
   const [index, setIndex] = useState<number | null>(null)
   const touchStartX = useRef<number | null>(null)
 
@@ -29,7 +37,7 @@ export function Lightbox({ photos, titulo }: { photos: string[]; titulo: string 
 
   return (
     <>
-      <div className="detail-gallery">
+      <div className={`detail-gallery${vertical ? ' detail-gallery-vertical' : ''}`}>
         {photos.map((src, i) => (
           <button
             key={src}

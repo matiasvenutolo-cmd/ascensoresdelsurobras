@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
       { source: '/soluciones', destination: '/', permanent: true },
       { source: '/trabajos', destination: '/#obras', permanent: true },
       { source: '/contacto', destination: '/?hablemos=1', permanent: true },
+      { source: '/trabajos/bolivar-n-2319-mar-del-plata', destination: '/trabajos/bolivar-n-2357-hotel-fatsa', permanent: true },
+      { source: '/trabajos/club-espanol-villa-gesell', destination: '/#obras', permanent: false },
+      { source: '/trabajos/paracas-n-285', destination: '/#obras', permanent: false },
     ]
   },
 }
