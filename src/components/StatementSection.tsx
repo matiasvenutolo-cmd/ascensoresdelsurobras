@@ -1,3 +1,5 @@
+import { WrenchIcon, PowerIcon, ShieldCheckIcon, HeadsetIcon } from './icons'
+
 const PILARES = [
   { num: '01', titulo: 'Calidad', texto: 'Procesos, proveedores y experiencia puestos al servicio de una solución confiable.' },
   { num: '02', titulo: 'Seguridad', texto: 'Diseño y ejecución con foco en la seguridad de las personas y del equipo técnico.' },
@@ -8,10 +10,10 @@ const PILARES = [
 ]
 
 const POSTVENTA = [
-  { titulo: 'Instalación', texto: 'Montaje del equipo en obra.' },
-  { titulo: 'Puesta en marcha', texto: 'Pruebas y entrega del equipo funcionando.' },
-  { titulo: 'Garantía de 1 año', texto: 'Respaldo durante el primer año.', destacado: true },
-  { titulo: 'Servicio postventa', texto: 'Seguimos presentes después de la entrega.', destacado: true },
+  { titulo: 'Instalación', texto: 'Montaje del equipo en obra.', Icono: WrenchIcon },
+  { titulo: 'Puesta en marcha', texto: 'Pruebas y entrega del equipo funcionando.', Icono: PowerIcon },
+  { titulo: 'Garantía de 1 año', texto: 'Respaldo durante el primer año.', Icono: ShieldCheckIcon, destacado: true },
+  { titulo: 'Servicio postventa', texto: 'Seguimos presentes después de la entrega.', Icono: HeadsetIcon, destacado: true },
 ]
 
 export function StatementSection() {
@@ -49,9 +51,11 @@ export function StatementSection() {
           <p>Acompañamos cada equipo también después de la entrega.</p>
         </div>
         <ol className="after-sale-steps">
-          {POSTVENTA.map((p, i) => (
+          {POSTVENTA.map(({ Icono, ...p }) => (
             <li className={p.destacado ? 'hl' : undefined} key={p.titulo}>
-              <span className="after-sale-n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="after-sale-n">
+                <Icono size={20} />
+              </span>
               <strong>{p.titulo}</strong>
               <small>{p.texto}</small>
             </li>

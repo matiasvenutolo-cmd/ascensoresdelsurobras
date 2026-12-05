@@ -555,6 +555,11 @@ export const TRABAJOS: Trabajo[] = [
   },
 ]
 
+const NUMEROS: Record<string, number> = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 }
+
+/** Cantidad de equipos que describe el resumen ("Instalación de dos ascensores" → 2). */
+export const cantidadEquipos = (eq: Equipo) => NUMEROS[eq.resumen.match(/de (\w+)/)?.[1] ?? ''] ?? 1
+
 export const trabajoPorSlug = (slug: string) => TRABAJOS.find((t) => t.slug === slug)
 
 export const fotoDe = (t: Trabajo, n: number) => `/images/trabajos/${t.slug}/${n}.jpg`

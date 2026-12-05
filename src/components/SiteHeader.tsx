@@ -15,7 +15,7 @@ const NAV = [
 export function SiteHeader() {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const sobreFoto = isHome || pathname.startsWith('/gran-altura/')
+  const sobreFoto = isHome || pathname.startsWith('/gran-altura/') || pathname.startsWith('/trabajos/')
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {

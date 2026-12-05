@@ -40,3 +40,40 @@ export function SendIcon({ className, size = 16 }: IconProps) {
     </svg>
   )
 }
+
+export function WrenchIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6l-2.4 2.4-2.3-2.3a4 4 0 0 1-5-5L5 15.9a2.1 2.1 0 0 0 3 3L15 12" />
+      <path d="M14.7 6.3 17 4l2.4 2.4" />
+    </svg>
+  )
+}
+
+export function PowerIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M12 3v8" />
+      <path d="M6.3 6.6a8 8 0 1 0 11.4 0" />
+    </svg>
+  )
+}
+
+export function ShieldCheckIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M12 3 4.5 6v5.5c0 4.4 3.1 8 7.5 9.5 4.4-1.5 7.5-5.1 7.5-9.5V6L12 3Z" />
+      <path d="m8.8 12 2.2 2.2 4.4-4.4" />
+    </svg>
+  )
+}
+
+export function HeadsetIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <path d="M4 14h3v5H5a1 1 0 0 1-1-1v-4Zm16 0h-3v5h2a1 1 0 0 0 1-1v-4Z" />
+      <path d="M17 19c0 1.1-1.8 2-4 2h-1" />
+    </svg>
+  )
+}
