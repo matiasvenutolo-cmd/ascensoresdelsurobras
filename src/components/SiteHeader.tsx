@@ -7,6 +7,7 @@ import { OpenDrawerButton } from './ContactDrawer'
 import { SITE } from '@/data/site'
 
 const NAV = [
+  { href: '#gran-altura', label: 'Gran altura' },
   { href: '#empresa', label: 'La empresa' },
   { href: '#proceso', label: 'Cómo trabajamos' },
   { href: '#obras', label: 'Obras terminadas' },

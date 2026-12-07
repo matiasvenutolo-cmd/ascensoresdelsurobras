@@ -1,5 +1,8 @@
 import { EDIFICIOS_ALTURA } from '@/data/edificiosAltura'
-import { GaCard } from './GaCard'
+import { itemDeEdificio } from '@/data/catalogo'
+import { CatalogoCard } from './CatalogoCard'
+
+const paradas = EDIFICIOS_ALTURA.flatMap((e) => String(e.paradas).match(/\d+/g)?.map(Number) ?? [])
 
 export function GranAlturaSection() {
   if (EDIFICIOS_ALTURA.length === 0) return null
@@ -14,13 +17,16 @@ export function GranAlturaSection() {
           </h2>
         </div>
         <div className="section-copy">
-          Nos estamos consolidando como el único proveedor para edificios de gran altura. Entrá a cada uno para ver el
-          edificio y los ascensores instalados.
+          <p className="ga-claim">Nos estamos consolidando como el único proveedor para edificios de gran altura.</p>
+          <p className="ga-dato">
+            <b>{EDIFICIOS_ALTURA.length} torres</b> de {Math.min(...paradas)} a {Math.max(...paradas)} paradas.
+          </p>
+          Entrá a cada una para ver el edificio y los ascensores instalados.
         </div>
       </div>
       <div className="ga-grid">
         {EDIFICIOS_ALTURA.map((e) => (
-          <GaCard e={e} key={e.slug} />
+          <CatalogoCard item={itemDeEdificio(e)} key={e.slug} />
         ))}
       </div>
     </section>

@@ -4,7 +4,8 @@ import { HeroSection } from '@/components/HeroSection'
 import { TrustMarquee } from '@/components/TrustMarquee'
 import { StatementSection } from '@/components/StatementSection'
 import { ProcessSection } from '@/components/ProcessSection'
-import { ObrasTerminadas } from '@/components/ObrasTerminadas'
+import { ObrasCatalogo } from '@/components/ObrasCatalogo'
+import { CATALOGO, FILTROS } from '@/data/catalogo'
 import { GranAlturaSection } from '@/components/GranAlturaSection'
 import { ContactSection } from '@/components/ContactSection'
 import { Footer } from '@/components/Footer'
@@ -21,11 +22,11 @@ export default function Home() {
 
         <TrustMarquee />
 
+        <GranAlturaSection />
+
         <StatementSection />
 
         <ProcessSection />
-
-        <GranAlturaSection />
 
         {SITE.mostrarProyectoEspecial && (
           <section className="special-band" aria-label="Proyecto especial">
@@ -56,11 +57,11 @@ export default function Home() {
               </h2>
             </div>
             <div className="section-copy">
-              Cada tipología de equipo está resuelta en trabajos reales — entrá a cualquiera para ver la ficha
-              técnica completa de la instalación.
+              Filtrá por tipo de equipo y entrá a cualquier obra para ver su ficha técnica y las fotos de cada
+              equipo instalado.
             </div>
           </div>
-          <ObrasTerminadas />
+          <ObrasCatalogo items={CATALOGO} filtros={FILTROS} />
         </section>
 
         <ContactSection />

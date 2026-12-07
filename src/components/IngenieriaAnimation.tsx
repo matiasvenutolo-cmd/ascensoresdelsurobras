@@ -20,7 +20,7 @@ export function IngenieriaAnimation() {
       className="ia"
       data-paused={paused ? 'true' : 'false'}
       role="img"
-      aria-label="Animación del proceso de trabajo de ADS: asesoramos, diseñamos, proyectamos, entregamos e instalamos"
+      aria-label="Corte de un ascensor: foso, bajo recorrido, planta baja (0), pisos superiores, sobre recorrido y sala de máquinas"
     >
       <svg className="ia-svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
@@ -126,46 +126,9 @@ export function IngenieriaAnimation() {
       </svg>
 
       <div className="ia-steps" aria-hidden="true">
-        <div className="ia-step ia-step-1">
-          <p className="ia-step-h">
-            <span className="ia-step-n">01</span>
-            <span>Asesoramos</span>
-          </p>
-          <p className="ia-step-d">Relevamos recorrido, cargas y condiciones de obra.</p>
-        </div>
-        <div className="ia-step ia-step-2">
-          <p className="ia-step-h">
-            <span className="ia-step-n">02</span>
-            <span>Diseñamos</span>
-          </p>
-          <p className="ia-step-d">Integramos la solución al proyecto.</p>
-        </div>
-        <div className="ia-step ia-step-3">
-          <p className="ia-step-h">
-            <span className="ia-step-n">03</span>
-            <span>Proyectamos</span>
-          </p>
-          <p className="ia-step-d">Definimos tipología, dimensiones y tecnología.</p>
-        </div>
-        <div className="ia-step ia-step-4">
-          <p className="ia-step-h">
-            <span className="ia-step-n">04</span>
-            <span>Entregamos</span>
-          </p>
-          <p className="ia-step-d">Coordinamos la entrega con el respaldo de la planta propia.</p>
-        </div>
-        <div className="ia-step ia-step-5">
-          <p className="ia-step-h">
-            <span className="ia-step-n">05</span>
-            <span>Instalamos</span>
-          </p>
-          <p className="ia-step-d">Acompañamos la obra hasta la puesta en servicio.</p>
-        </div>
         <div className="ia-static">
-          <p className="ia-step-h">
-            <span>Proceso de obra</span>
-          </p>
-          <p className="ia-step-d">Asesoramos, diseñamos, proyectamos, entregamos e instalamos.</p>
+          <p className="ia-step-h">Corte del ascensor</p>
+          <p className="ia-step-d">Del foso a la sala de máquinas.</p>
         </div>
       </div>
     </figure>

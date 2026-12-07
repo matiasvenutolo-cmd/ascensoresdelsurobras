@@ -1,6 +1,8 @@
 export type Categoria = {
   slug: string
   nombre: string
+  /** Nombre corto para filtros y tarjetas. */
+  corto: string
   descripcion: string
   grupo: 'ascensores' | 'monta-vehiculos' | 'monta-cargas'
 }
@@ -9,42 +11,49 @@ export const CATEGORIAS: Categoria[] = [
   {
     slug: 'ascensores-hidraulicos',
     nombre: 'Ascensores hidráulicos',
+    corto: 'Hidráulicos',
     descripcion: 'Equipos para edificios de baja altura o cuando la obra no admite sala de máquinas en la parte superior.',
     grupo: 'ascensores',
   },
   {
     slug: 'ascensores-electromecanicos',
     nombre: 'Ascensores electromecánicos',
+    corto: 'Electromecánicos',
     descripcion: 'Una solución extendida para edificios de viviendas y espacios públicos donde carga y velocidad son relevantes.',
     grupo: 'ascensores',
   },
   {
     slug: 'ascensores-sin-sala-de-maquinas',
     nombre: 'Sin sala de máquinas',
+    corto: 'Sin sala de máquinas',
     descripcion: 'Equipos de similar aplicación a los electromecánicos, con la sala de máquinas resuelta en el sobre recorrido.',
     grupo: 'ascensores',
   },
   {
     slug: 'monta-camillero',
     nombre: 'Monta camillas',
+    corto: 'Monta camillas',
     descripcion: 'Configuraciones para edificios de salud y necesidades específicas de traslado vertical.',
     grupo: 'ascensores',
   },
   {
     slug: 'monta-vehiculos',
     nombre: 'Monta vehículos',
+    corto: 'Monta vehículos',
     descripcion: 'Versiones hidráulicas o electromecánicas para traslado de vehículos e integración con cocheras.',
     grupo: 'monta-vehiculos',
   },
   {
     slug: 'montacargas',
     nombre: 'Montacargas',
+    corto: 'Montacargas',
     descripcion: 'Equipos hidráulicos con acceso a nivel de piso terminado para movimiento de pallets y carga.',
     grupo: 'monta-cargas',
   },
   {
     slug: 'monta-platos-papeles',
     nombre: 'Monta platos / papeles',
+    corto: 'Monta platos / papeles',
     descripcion: 'Equipos para carga manual a altura de cintura, con bandeja o estante divisorio en cabina.',
     grupo: 'monta-cargas',
   },
