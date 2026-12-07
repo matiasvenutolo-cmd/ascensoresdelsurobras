@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <div className="footer-slogan">Vendemos calidad, instalamos confianza.</div>
           <div className="footer-small">
-            Cobertura: {[SITE.coberturaAmba, ...SITE.coberturaCosta].join(' · ')}
+            Cobertura: {SITE.coberturaAmbaDetalle} · {SITE.coberturaCosta.join(' · ')}
           </div>
         </div>
         <div className="footer-small">

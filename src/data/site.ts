@@ -11,6 +11,7 @@ export const SITE = {
   planta: 'Lanús',
   sucursal: 'Villa Gesell',
   coberturaAmba: 'AMBA',
+  coberturaAmbaDetalle: 'CABA y Zona Sur',
   coberturaRegion: 'Costa Atlántica',
   coberturaCosta: ['Pinamar', 'Villa Gesell', 'Mar de las Pampas', 'Mar Azul'],
   url: 'https://ascensoresdelsurobras.vercel.app',

@@ -13,6 +13,8 @@ export type ItemCatalogo = {
   imgPorCategoria: Record<string, string>
   categorias: string[]
   granAltura: boolean
+  /** Torre de gran altura todavía en obra. */
+  enObra: boolean
   /** Línea destacada de la tarjeta: tipos de equipo, o paradas · ascensores · velocidad. */
   linea: string
 }
@@ -40,6 +42,7 @@ export const itemDeObra = (t: Trabajo, categoria?: string): ItemCatalogo => ({
   imgPorCategoria: Object.fromEntries(t.categorias.map((c) => [c, portadaDe(t, c)])),
   categorias: t.categorias,
   granAltura: false,
+  enObra: false,
   linea: t.categorias.map((c) => categoriaPorSlug(c)?.corto).filter(Boolean).join(' · '),
 })
 
@@ -52,6 +55,7 @@ export const itemDeEdificio = (e: EdificioAltura): ItemCatalogo => ({
   imgPorCategoria: {},
   categorias: [CATEGORIA_GRAN_ALTURA],
   granAltura: true,
+  enObra: e.estado === 'en-obra',
   linea: lineaEdificio(e),
 })
 

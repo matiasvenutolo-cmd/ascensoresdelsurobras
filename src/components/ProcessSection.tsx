@@ -84,7 +84,9 @@ export function ProcessSection() {
             <strong>
               {SITE.coberturaAmba} · {SITE.coberturaRegion}
             </strong>
-            <span>Zona de cobertura · {SITE.coberturaCosta.join(' · ')}</span>
+            <span>
+              Cobertura · {SITE.coberturaAmbaDetalle} · {SITE.coberturaCosta.join(' · ')}
+            </span>
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ export function CatalogoCard({
   item: ItemCatalogo
   img?: string
   i?: number
-  /** Muestra la etiqueta "Gran altura" (solo tiene sentido en el catálogo mezclado). */
+  /** Muestra la etiqueta "Gran altura" (y "En obra" si corresponde); solo tiene sentido en el catálogo mezclado. */
   tag?: boolean
 }) {
   return (
@@ -29,7 +29,7 @@ export function CatalogoCard({
         sizes="(max-width: 700px) 46vw, (max-width: 1050px) 31vw, 25vw"
         style={{ objectFit: 'cover' }}
       />
-      {tag && item.granAltura && <span className="ga-tag">Gran altura</span>}
+      {tag && item.granAltura && <span className="ga-tag">Gran altura{item.enObra && ' · En obra'}</span>}
       <div className="ga-card-body">
         <strong>{item.linea}</strong>
         <h3>{item.titulo}</h3>

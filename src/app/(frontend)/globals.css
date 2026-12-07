@@ -1714,6 +1714,42 @@ footer {
 .gran-altura .section-title {
   color: var(--blue);
 }
+.ga-grupo + .ga-grupo {
+  margin-top: 54px;
+}
+.ga-grupo-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+}
+.ga-grupo-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.ga-grupo-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+@media (max-width: 700px) {
+  .ga-grupo + .ga-grupo {
+    margin-top: 38px;
+  }
+  .ga-grupo-head {
+    margin-bottom: 12px;
+  }
+  .ga-grupo-head h3 {
+    font-size: 21px;
+  }
+}
 .ga-grid {
   --ga-cols: 4;
   --ga-gap: 18px;
