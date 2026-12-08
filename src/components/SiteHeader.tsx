@@ -31,7 +31,7 @@ export function SiteHeader() {
     <header className={`site-header${!sobreFoto ? ' solid' : ''}${scrolled ? ' scrolled' : ''}`}>
       <nav className="nav">
         <Link href="/" className="brand" aria-label={SITE.nombre}>
-          <img src="/logo/ads-logo-hero.png" alt={SITE.nombre} />
+          <img src="/logo/ads-logo-nav.png" alt={SITE.nombre} />
         </Link>
         <div className="nav-links">
           {NAV.map((n) => (
