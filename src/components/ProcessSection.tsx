@@ -1,4 +1,3 @@
-import { SITE } from '@/data/site'
 import { IngenieriaAnimation } from './IngenieriaAnimation'
 
 const STEPS = [
@@ -57,43 +56,6 @@ export function ProcesoCard() {
         </div>
         <div className="diagram">
           <IngenieriaAnimation />
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/** Ingeniería y gestión de proyecto, con los datos de la empresa y la cobertura. */
-export function IngenieriaBand() {
-  return (
-    <div className="process-engineering">
-      <div className="engineering-copy">
-        <div className="process-eng-title">Ingeniería y gestión de proyecto</div>
-        <p>
-          El equipo de ingeniería tiene a cargo la gestión integral del proyecto, para asegurar el cumplimiento técnico
-          y normativo de principio a fin — desde el anteproyecto hasta la puesta en servicio.
-        </p>
-      </div>
-      <div className="engineering-facts">
-        <div className="fact">
-          <strong>{SITE.aniosTrayectoria}+</strong>
-          <span>Años de trayectoria</span>
-        </div>
-        <div className="fact">
-          <strong>{SITE.planta}</strong>
-          <span>Planta industrial propia</span>
-        </div>
-        <div className="fact">
-          <strong>360°</strong>
-          <span>Del proyecto a la puesta en servicio</span>
-        </div>
-        <div className="fact fact-wide">
-          <strong>
-            {SITE.coberturaAmba} · {SITE.coberturaRegion}
-          </strong>
-          <span>
-            Cobertura · {SITE.coberturaAmbaDetalle} · {SITE.coberturaCosta.join(' · ')}
-          </span>
         </div>
       </div>
     </div>

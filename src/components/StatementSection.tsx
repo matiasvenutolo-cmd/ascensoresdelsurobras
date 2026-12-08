@@ -1,6 +1,6 @@
 import { WrenchIcon, PowerIcon, ShieldCheckIcon, HeadsetIcon } from './icons'
 import { Planos } from './Planos'
-import { ProcesoCard, IngenieriaBand } from './ProcessSection'
+import { ProcesoCard } from './ProcessSection'
 
 const PILARES = [
   { titulo: 'Calidad', texto: 'Procesos, proveedores y experiencia puestos al servicio de una solución confiable.' },
@@ -19,7 +19,7 @@ const POSTVENTA = [
   { titulo: 'Servicio postventa', texto: 'Seguimos presentes después de la entrega.', Icono: HeadsetIcon, destacado: true },
 ]
 
-/** La empresa y cómo trabajamos, en una sola sección: presentación + plano, etapas, postventa y pilares, ingeniería. */
+/** La empresa y cómo trabajamos, en una sola sección: presentación + plano, etapas, postventa y pilares. */
 export function StatementSection() {
   return (
     <section className="section statement" id="empresa">
@@ -62,7 +62,6 @@ export function StatementSection() {
         </div>
       </div>
 
-      <IngenieriaBand />
     </section>
   )
 }

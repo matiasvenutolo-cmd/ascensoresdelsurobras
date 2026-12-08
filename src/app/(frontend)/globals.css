@@ -979,22 +979,28 @@ button {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 26px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  border-radius: 14px;
+  background: var(--blue);
+}
+.after-sale-pilar {
+  padding: 0 24px;
+}
+.after-sale-pilar + .after-sale-pilar {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 .after-sale-pilar h3 {
   margin: 0 0 6px;
   font-family: var(--display);
   font-size: 22px;
   line-height: 1;
-  color: var(--blue);
+  color: #fff;
 }
 .after-sale-pilar p {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.74);
 }
 .statement .after-sale {
   margin-top: 22px;
@@ -1005,6 +1011,10 @@ button {
   }
   .after-sale-pilares {
     grid-template-columns: repeat(2, 1fr);
+    row-gap: 20px;
+  }
+  .after-sale-pilar:nth-child(3) {
+    border-left: 0;
   }
 }
 @media (max-width: 700px) {
@@ -1015,8 +1025,10 @@ button {
     scroll-margin-top: 76px;
   }
   .after-sale-pilares {
-    gap: 16px 14px;
-    padding-top: 20px;
+    padding: 18px 0;
+  }
+  .after-sale-pilar {
+    padding: 0 14px;
   }
   .after-sale-pilar h3 {
     font-size: 19px;
@@ -1149,25 +1161,7 @@ button {
 }
 
 
-/* ---------- ingeniería (diagrama, dentro de "cómo trabajamos") ---------- */
-.process-engineering {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 64px;
-  align-items: center;
-  margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
-}
-.process-engineering .engineering-facts {
-  margin-top: 0;
-}
-@media (max-width: 1050px) {
-  .process-engineering {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
+/* ---------- corte del ascensor (dentro de "cómo trabajamos") ---------- */
 .diagram {
   position: relative;
   min-height: 560px;
@@ -1175,98 +1169,6 @@ button {
   overflow: hidden;
   border-radius: 28px;
   box-shadow: 0 20px 55px rgba(4, 25, 46, 0.08);
-}
-.process-eng-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin: 0 0 14px;
-}
-.process-eng-title::before {
-  content: '';
-  width: 28px;
-  height: 2px;
-  background: var(--orange);
-}
-.engineering-copy p {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.7;
-  max-width: 560px;
-}
-.engineering-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 36px;
-  border-top: 1px solid var(--line);
-}
-.fact {
-  padding: 18px 16px 16px 0;
-  border-right: 1px solid var(--line);
-}
-.fact + .fact {
-  padding-left: 16px;
-}
-.fact:nth-child(3) {
-  border-right: 0;
-}
-.fact-wide {
-  grid-column: 1 / -1;
-  border-right: 0;
-  border-top: 1px solid var(--line);
-}
-.fact.fact-wide {
-  padding-left: 0;
-  padding-right: 0;
-  text-align: center;
-}
-.fact strong {
-  font-family: var(--display);
-  font-size: 33px;
-  color: var(--blue);
-  line-height: 0.95;
-  display: block;
-}
-.fact span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.45;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 8px;
-}
-@media (max-width: 1050px) {
-  .process-engineering {
-    grid-template-columns: 1fr;
-    gap: 45px;
-    margin-top: 60px;
-    padding-top: 50px;
-  }
-}
-@media (max-width: 700px) {
-  .fact {
-    padding: 14px 10px 12px 0;
-  }
-  .fact + .fact {
-    padding-left: 10px;
-  }
-  .fact strong {
-    font-size: 26px;
-  }
-  .fact span {
-    font-size: 9.5px;
-    letter-spacing: 0.06em;
-  }
-  .fact-wide strong {
-    font-size: 24px;
-  }
 }
 
 /* ---------- contacto (sección de cierre en la home) ---------- */
@@ -1365,6 +1267,33 @@ footer {
   color: var(--ink);
   padding: 34px;
   border-top: 1px solid var(--line);
+}
+.footer-datos {
+  max-width: var(--max);
+  margin: 0 auto 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 44px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-datos b {
+  margin-right: 6px;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--blue);
+  vertical-align: -2px;
+}
+@media (max-width: 700px) {
+  .footer-datos {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 .footer-in {
   max-width: var(--max);
@@ -2676,6 +2605,7 @@ footer {
 
 .ia-steps { position: absolute; top: 5.5%; left: 7%; right: 7%; pointer-events: none; }
 .ia-static { position: absolute; top: 0; left: 0; right: 0; }
+.ia-titulo { display: block; font-size: 6.4cqw; line-height: 1.02; max-width: 14em; }
 .ia-step-h {
   display: flex;
   align-items: baseline;

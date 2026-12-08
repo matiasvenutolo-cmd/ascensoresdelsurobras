@@ -127,8 +127,7 @@ export function IngenieriaAnimation() {
 
       <div className="ia-steps" aria-hidden="true">
         <div className="ia-static">
-          <p className="ia-step-h">Corte del ascensor</p>
-          <p className="ia-step-d">Del foso a la sala de máquinas.</p>
+          <p className="ia-step-h ia-titulo">Desde el foso a la sala de máquinas</p>
         </div>
       </div>
     </figure>
