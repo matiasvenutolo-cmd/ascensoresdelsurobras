@@ -9,18 +9,15 @@ export function GranAlturaSection() {
 
   return (
     <section className="section gran-altura" id="gran-altura">
-      <div className="section-head">
+      <div className="section-head section-head-solo">
         <div>
           <div className="label">Nuestro diferencial</div>
           <h2 className="section-title">
             Proveedores especializados para <span className="orange">edificios de gran altura.</span>
           </h2>
-        </div>
-        <div className="section-copy">
           <p className="ga-dato">
             <b>{EDIFICIOS_ALTURA.length} torres</b> de {Math.min(...paradas)} a {Math.max(...paradas)} paradas.
           </p>
-          Mirá nuestros trabajos.
         </div>
       </div>
       <GranAlturaGrilla torres={EDIFICIOS_ALTURA.map((e) => ({ estado: e.estado, item: itemDeEdificio(e) }))} />
