@@ -77,6 +77,7 @@ export function ObrasCatalogo({ items, filtros }: { items: ItemCatalogo[]; filtr
             key={it.id}
             i={i % INICIAL}
             tag
+            subtipo={subtipo}
             img={subtipo ? it.imgPorCategoria[subtipo] : undefined}
           />
         ))}

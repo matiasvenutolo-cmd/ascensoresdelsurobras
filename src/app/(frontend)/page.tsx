@@ -3,7 +3,6 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { HeroSection } from '@/components/HeroSection'
 import { TrustMarquee } from '@/components/TrustMarquee'
 import { StatementSection } from '@/components/StatementSection'
-import { ProcessSection } from '@/components/ProcessSection'
 import { ObrasCatalogo } from '@/components/ObrasCatalogo'
 import { CATALOGO, FILTROS } from '@/data/catalogo'
 import { GranAlturaSection } from '@/components/GranAlturaSection'
@@ -26,8 +25,6 @@ export default function Home() {
 
         <StatementSection />
 
-        <ProcessSection />
-
         {SITE.mostrarProyectoEspecial && (
           <section className="special-band" aria-label="Proyecto especial">
             <div className="special-band-in">
@@ -49,16 +46,12 @@ export default function Home() {
         )}
 
         <section className="section obras-terminadas" id="obras">
-          <div className="section-head">
+          <div className="section-head section-head-solo">
             <div>
               <div className="label">Obras terminadas</div>
               <h2 className="section-title">
-                La oferta más amplia de soluciones, <span className="orange">resuelta en obra real.</span>
+                La oferta más amplia de soluciones. <span className="orange">Mirala en obras reales.</span>
               </h2>
-            </div>
-            <div className="section-copy">
-              Filtrá por tipo de equipo y entrá a cualquier obra para ver su ficha técnica y las fotos de cada
-              equipo instalado.
             </div>
           </div>
           <ObrasCatalogo items={CATALOGO} filtros={FILTROS} />

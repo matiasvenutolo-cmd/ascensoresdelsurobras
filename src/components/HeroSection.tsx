@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { HeroVideoEl } from './HeroVideoEl'
 import { OpenDrawerButton } from './ContactDrawer'
 import { SITE } from '@/data/site'
+import { Planos } from './Planos'
 
 export function HeroSection() {
   return (
@@ -46,7 +47,7 @@ export function HeroSection() {
       </div>
       <div className="hero-media">
         <div className="technical-grid" />
-        <div className="crosshair" />
+        <Planos className="hero-plano" theme="dark" crop="sheet" />
         <div className="hero-index">ADS / OBRAS</div>
       </div>
       <a href="#empresa" className="hero-scroll-cue">

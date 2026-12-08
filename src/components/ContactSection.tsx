@@ -24,7 +24,7 @@ export function ContactSection() {
               WhatsApp
             </a>
             <a className="btn btn-outline-blue" href={`mailto:${SITE.email}`}>
-              Correo
+              Mail
             </a>
           </div>
         </div>

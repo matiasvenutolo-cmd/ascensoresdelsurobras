@@ -29,9 +29,10 @@ const STEPS = [
   },
 ]
 
-export function ProcessSection() {
+/** "Cómo trabajamos": las 5 etapas en una tarjeta azul, junto al corte del ascensor. */
+export function ProcesoCard() {
   return (
-    <section className="section process" id="proceso">
+    <div className="proceso-card" id="proceso">
       <div className="process-layout">
         <div className="process-main">
           <div className="process-side">
@@ -58,38 +59,43 @@ export function ProcessSection() {
           <IngenieriaAnimation />
         </div>
       </div>
+    </div>
+  )
+}
 
-      <div className="process-engineering">
-        <div className="engineering-copy">
-          <div className="process-eng-title">Ingeniería y gestión de proyecto</div>
-          <p>
-            El equipo de ingeniería tiene a cargo la gestión integral del proyecto, para asegurar el cumplimiento
-            técnico y normativo de principio a fin — desde el anteproyecto hasta la puesta en servicio.
-          </p>
+/** Ingeniería y gestión de proyecto, con los datos de la empresa y la cobertura. */
+export function IngenieriaBand() {
+  return (
+    <div className="process-engineering">
+      <div className="engineering-copy">
+        <div className="process-eng-title">Ingeniería y gestión de proyecto</div>
+        <p>
+          El equipo de ingeniería tiene a cargo la gestión integral del proyecto, para asegurar el cumplimiento técnico
+          y normativo de principio a fin — desde el anteproyecto hasta la puesta en servicio.
+        </p>
+      </div>
+      <div className="engineering-facts">
+        <div className="fact">
+          <strong>{SITE.aniosTrayectoria}+</strong>
+          <span>Años de trayectoria</span>
         </div>
-        <div className="engineering-facts">
-          <div className="fact">
-            <strong>{SITE.aniosTrayectoria}+</strong>
-            <span>Años de trayectoria</span>
-          </div>
-          <div className="fact">
-            <strong>{SITE.planta}</strong>
-            <span>Planta industrial propia</span>
-          </div>
-          <div className="fact">
-            <strong>360°</strong>
-            <span>Del proyecto a la puesta en servicio</span>
-          </div>
-          <div className="fact fact-wide">
-            <strong>
-              {SITE.coberturaAmba} · {SITE.coberturaRegion}
-            </strong>
-            <span>
-              Cobertura · {SITE.coberturaAmbaDetalle} · {SITE.coberturaCosta.join(' · ')}
-            </span>
-          </div>
+        <div className="fact">
+          <strong>{SITE.planta}</strong>
+          <span>Planta industrial propia</span>
+        </div>
+        <div className="fact">
+          <strong>360°</strong>
+          <span>Del proyecto a la puesta en servicio</span>
+        </div>
+        <div className="fact fact-wide">
+          <strong>
+            {SITE.coberturaAmba} · {SITE.coberturaRegion}
+          </strong>
+          <span>
+            Cobertura · {SITE.coberturaAmbaDetalle} · {SITE.coberturaCosta.join(' · ')}
+          </span>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

@@ -1,6 +1,7 @@
-import { TRABAJOS, portadaDe, type Trabajo } from './trabajos'
+import { TRABAJOS, cantidadEquipos, portadaDe, type Trabajo } from './trabajos'
 import { EDIFICIOS_ALTURA, cantidadAscensores, fachadaDe, type EdificioAltura } from './edificiosAltura'
-import { CATEGORIAS, GRUPOS, categoriaPorSlug } from './categorias'
+import { CATEGORIAS, GRUPOS } from './categorias'
+import { juntar } from './ficha'
 
 /** Una tarjeta del catálogo: una obra terminada o un edificio de gran altura. */
 export type ItemCatalogo = {
@@ -13,9 +14,7 @@ export type ItemCatalogo = {
   imgPorCategoria: Record<string, string>
   categorias: string[]
   granAltura: boolean
-  /** Torre de gran altura todavía en obra. */
-  enObra: boolean
-  /** Línea destacada de la tarjeta: tipos de equipo, o paradas · ascensores · velocidad. */
+  /** Línea destacada de la tarjeta: paradas · equipos · velocidad. */
   linea: string
 }
 
@@ -33,6 +32,30 @@ export const lineaEdificio = (e: EdificioAltura) => {
     .join(' · ')
 }
 
+/** Datos de la obra para la tarjeta (el tipo de equipo va en la etiqueta blanca). */
+export const lineaObra = (t: Trabajo) => {
+  const paradas = compacto(t.equipos.map((eq) => eq.paradas))
+  const n = t.equipos.reduce((s, eq) => s + cantidadEquipos(eq), 0)
+  const vel = juntar(t.equipos.map((eq) => eq.velocidadMpm))
+  return [
+    paradas ? `${paradas} paradas` : null,
+    n ? `${n} ${n === 1 ? 'equipo' : 'equipos'}` : null,
+    // Con equipos de distinta velocidad, la tarjeta no la muestra (queda en la ficha).
+    typeof vel === 'number' ? `${vel} m/min` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+/** Para la tarjeta: un valor, "2 y 11", o un rango "3 a 8" cuando son más de dos. */
+function compacto(valores: (number | string | undefined)[]) {
+  const nums = [...new Set(valores.flatMap((v) => String(v ?? '').match(/\d+/g)?.map(Number) ?? []))].sort((a, b) => a - b)
+  if (nums.length === 0) return undefined
+  if (nums.length === 1) return String(nums[0])
+  if (nums.length === 2) return `${nums[0]} y ${nums[1]}`
+  return `${nums[0]} a ${nums[nums.length - 1]}`
+}
+
 export const itemDeObra = (t: Trabajo, categoria?: string): ItemCatalogo => ({
   id: `obra-${t.slug}`,
   href: `/trabajos/${t.slug}`,
@@ -42,8 +65,7 @@ export const itemDeObra = (t: Trabajo, categoria?: string): ItemCatalogo => ({
   imgPorCategoria: Object.fromEntries(t.categorias.map((c) => [c, portadaDe(t, c)])),
   categorias: t.categorias,
   granAltura: false,
-  enObra: false,
-  linea: t.categorias.map((c) => categoriaPorSlug(c)?.corto).filter(Boolean).join(' · '),
+  linea: lineaObra(t),
 })
 
 export const itemDeEdificio = (e: EdificioAltura): ItemCatalogo => ({
@@ -55,12 +77,17 @@ export const itemDeEdificio = (e: EdificioAltura): ItemCatalogo => ({
   imgPorCategoria: {},
   categorias: [CATEGORIA_GRAN_ALTURA],
   granAltura: true,
-  enObra: e.estado === 'en-obra',
   linea: lineaEdificio(e),
 })
 
-/** Catálogo completo: primero las obras (en el orden de prioridad del cliente), después las torres. */
-export const CATALOGO: ItemCatalogo[] = [...TRABAJOS.map((t) => itemDeObra(t)), ...EDIFICIOS_ALTURA.map(itemDeEdificio)]
+/**
+ * Catálogo de "Obras terminadas": primero las obras (en el orden de prioridad del cliente), después las torres
+ * terminadas. Las torres en obra se ven solo en la sección de gran altura.
+ */
+export const CATALOGO: ItemCatalogo[] = [
+  ...TRABAJOS.map((t) => itemDeObra(t)),
+  ...EDIFICIOS_ALTURA.filter((e) => e.estado === 'terminado').map(itemDeEdificio),
+]
 
 export type Filtro = { slug: string; nombre: string; subtipos?: { slug: string; nombre: string }[] }
 
