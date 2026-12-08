@@ -30,10 +30,6 @@ export function StatementSection() {
             El equipo entra <span className="orange">antes</span> que el ascensor.
           </h2>
           <p className="statement-lead">Más de 30 años transformando requerimientos técnicos en soluciones a medida.</p>
-          <p className="statement-sub">
-            La confianza en una obra se gana con experiencia real, procesos claros y cumplimiento normativo en cada
-            instalación.
-          </p>
         </div>
         <Planos className="emp-plano" theme="paper" crop="sheet" />
       </div>
