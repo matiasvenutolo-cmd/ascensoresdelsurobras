@@ -158,14 +158,14 @@
       rotulo(p, 'SALA DE MÁQUINAS (REPRESENTATIVA)', '0003-S-ADS-R.0', '1 : 50', 3);
     },
     function puerta(p) { // Puertas de piso
-      p.rect(930, 130, 220, 525, 'hv'); p.rect(930, 130, 220, 60);
+      p.rect(930, 132, 220, 523, 'hv'); p.rect(930, 132, 220, 58);
       p.line(960, 190, 960, 650); p.line(1120, 190, 1120, 650);
       p.line(1040, 190, 1040, 645, 'hv'); p.line(960, 645, 1120, 645);
       p.path('M985 520h22v-6l12 10-12 10v-6h-22z', 'ac'); p.path('M1060 520h22v-6l12 10-12 10v-6h-22z', 'ac');
       p.rect(934, 395, 22, 16); p.circ(945, 428, 6);
       p.dash('M870 655H1440');
-      p.dash('M870 123H1170'); p.text(1176, 126, 'SIN VIGAS DEBAJO', { s: 9, a: 'start' });
-      p.dimV(123, 655, 898, '2250 LIBRES PARA AMURAR'); p.dimV(190, 655, 1185, '2000'); p.dimH(930, 1150, 700, '1040');
+      p.dash('M870 125H1170'); p.text(1176, 128, 'SIN VIGAS DEBAJO', { s: 9, a: 'start' });
+      p.dimV(125, 655, 898, '2250 LIBRES PARA AMURAR'); p.dimV(190, 655, 1185, '2000'); p.dimH(930, 1150, 700, '1040');
       p.path('M1300 655V180M1310 655V180M1320 655V160');
       p.path('M1320 160h18v-28h-12v8'); p.line(1300, 180, 1320, 180);
       p.wall(1320, 655, 110, 35); p.line(1300, 655, 1300, 745); p.line(1300, 745, 1310, 750);
