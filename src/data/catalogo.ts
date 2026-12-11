@@ -3,7 +3,7 @@ import { EDIFICIOS_ALTURA, cantidadAscensores, fachadaDe, type EdificioAltura } 
 import { CATEGORIAS, GRUPOS } from './categorias'
 import { juntar } from './ficha'
 
-/** Una tarjeta del catálogo: una obra terminada o un edificio de gran altura. */
+/** Una tarjeta del catálogo: una obra terminada o un edificio de altura. */
 export type ItemCatalogo = {
   id: string
   href: string
@@ -18,7 +18,7 @@ export type ItemCatalogo = {
   linea: string
 }
 
-/** Las torres de gran altura (17 a 25 paradas, 90 a 120 m/min) son ascensores electromecánicos. */
+/** Las torres de altura (17 a 25 paradas, 90 a 120 m/min) son ascensores electromecánicos. */
 const CATEGORIA_GRAN_ALTURA = 'ascensores-electromecanicos'
 
 export const lineaEdificio = (e: EdificioAltura) => {
@@ -82,7 +82,7 @@ export const itemDeEdificio = (e: EdificioAltura): ItemCatalogo => ({
 
 /**
  * Catálogo de "Obras terminadas": primero las obras (en el orden de prioridad del cliente), después las torres
- * terminadas. Las torres en obra se ven solo en la sección de gran altura.
+ * terminadas. Las torres en obra se ven solo en la sección de altura.
  */
 export const CATALOGO: ItemCatalogo[] = [
   ...TRABAJOS.map((t) => itemDeObra(t)),
@@ -91,7 +91,7 @@ export const CATALOGO: ItemCatalogo[] = [
 
 export type Filtro = { slug: string; nombre: string; subtipos?: { slug: string; nombre: string }[] }
 
-/** Filtros: las tres familias que definió el cliente, más gran altura. Solo tipos con obras cargadas. */
+/** Filtros: las tres familias que definió el cliente, más altura. Solo tipos con obras cargadas. */
 export const FILTROS: Filtro[] = [
   ...GRUPOS.map((g) => {
     const subtipos = CATEGORIAS.filter(
@@ -99,7 +99,7 @@ export const FILTROS: Filtro[] = [
     ).map((c) => ({ slug: c.slug, nombre: c.corto }))
     return { slug: g.slug, nombre: g.nombre, subtipos: subtipos.length > 1 ? subtipos : undefined }
   }),
-  { slug: 'gran-altura', nombre: 'Gran altura' },
+  { slug: 'gran-altura', nombre: 'Edificios de altura' },
 ]
 
 /** Para el filtro de familia: a qué grupo pertenece cada categoría. */

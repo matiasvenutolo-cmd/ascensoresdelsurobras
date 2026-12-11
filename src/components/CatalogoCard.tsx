@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import type { ItemCatalogo } from '@/data/catalogo'
 import { categoriaPorSlug } from '@/data/categorias'
 
-/** Tarjeta única para obras y edificios de gran altura (home, catálogo y "otras obras"). */
+/** Tarjeta única para obras y edificios de altura (home, catálogo y "otras obras"). */
 export function CatalogoCard({
   item,
   img,
@@ -15,7 +15,7 @@ export function CatalogoCard({
   item: ItemCatalogo
   img?: string
   i?: number
-  /** Etiqueta arriba: "Gran altura" (amarilla) o el tipo de equipo (blanca). Para el catálogo mezclado. */
+  /** Etiqueta arriba: "Edificio de altura" (amarilla) o el tipo de equipo (blanca). Para el catálogo mezclado. */
   tag?: boolean
   /** Tipo filtrado: la etiqueta muestra solo ese tipo. */
   subtipo?: string | null
@@ -39,7 +39,7 @@ export function CatalogoCard({
       {tag && (
         <div className="ga-tags">
           {item.granAltura ? (
-            <span className="ga-tag">Gran altura</span>
+            <span className="ga-tag">Edificio de altura</span>
           ) : (
             <>
               {tipos.map((t) => (

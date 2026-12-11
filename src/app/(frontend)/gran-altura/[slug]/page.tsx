@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = edificioPorSlug(slug)
   if (!e) return { title: 'Edificio no encontrado — ADS Ascensores del Sur' }
   return {
-    title: `${e.nombre} — Gran altura — ADS Ascensores del Sur`,
+    title: `${e.nombre} — Edificios de altura — ADS Ascensores del Sur`,
     description: `${e.direccion}, ${e.localidad} — ${e.equipo.resumen}, ${e.paradas} paradas`,
   }
 }
@@ -64,10 +64,10 @@ export default async function EdificioAlturaDetalle({ params }: { params: Promis
       <FichaHero
         img={fachadaDe(e)}
         alt={`Fachada de ${e.nombre}`}
-        volver={{ href: '/#gran-altura', label: 'Edificios de gran altura' }}
+        volver={{ href: '/#gran-altura', label: 'Edificios de altura' }}
         kicker={
           <>
-            Gran altura · {e.localidad}
+            Edificio de altura · {e.localidad}
             {e.estado && <span className="ga-hero-estado">{ESTADO_LABEL[e.estado]}</span>}
           </>
         }
@@ -103,13 +103,13 @@ export default async function EdificioAlturaDetalle({ params }: { params: Promis
       <FichaCierre
         pregunta={
           <>
-            ¿Tenés un proyecto de <span className="orange">gran altura?</span>
+            ¿Tenés un proyecto de <span className="orange">edificio en altura?</span>
           </>
         }
         bajada="Te asesoramos desde el anteproyecto hasta la puesta en servicio."
         relacionadasTitulo={
           <>
-            Otros proyectos de <span className="orange">gran altura.</span>
+            Otros edificios <span className="orange">de altura.</span>
           </>
         }
         relacionadas={otros.map((o) => ({ item: itemDeEdificio(o) }))}

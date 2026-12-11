@@ -1,5 +1,5 @@
 /**
- * Plantilla única de fichas (obras terminadas y gran altura): los datos se muestran
+ * Plantilla única de fichas (obras terminadas y altura): los datos se muestran
  * siempre en el mismo orden — equipos · paradas · carga · velocidad.
  */
 export type Dato = { valor: number | string; unidad: string }

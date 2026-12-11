@@ -804,6 +804,12 @@ button {
   line-height: 1.45;
   color: var(--muted);
 }
+.after-sale-steps small a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 @media (max-width: 1050px) {
   .after-sale {
     grid-template-columns: 1fr;
@@ -900,32 +906,9 @@ button {
   }
 }
 
-/* ---------- la empresa: presentación + plano ---------- */
-.emp-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 80px;
-  align-items: center;
-}
+/* ---------- la empresa: presentación ---------- */
 .emp-head .statement-lead {
   margin-top: 24px;
-}
-.emp-plano {
-  position: relative;
-  justify-self: end;
-  width: 100%;
-  max-width: 600px;
-  aspect-ratio: 924 / 844;
-}
-@media (max-width: 1050px) {
-  .emp-head {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .emp-plano {
-    justify-self: center;
-    max-width: 520px;
-  }
 }
 @media (max-width: 700px) {
   .emp-head .statement-lead {

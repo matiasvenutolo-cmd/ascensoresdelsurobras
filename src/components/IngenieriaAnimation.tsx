@@ -46,7 +46,7 @@ export function IngenieriaAnimation() {
         <rect width="400" height="560" fill="url(#ia-grid)" />
         <rect width="400" height="560" fill="url(#ia-grid-major)" />
 
-        <g className="ia-scene">
+        <g className="ia-scene" transform="translate(16 41) scale(0.92)">
           <g className="ia-f-s1">
             <rect x="30" y="471" width="150" height="55" fill="url(#ia-earth)" />
             <rect x="240" y="471" width="130" height="55" fill="url(#ia-earth)" />
@@ -59,12 +59,24 @@ export function IngenieriaAnimation() {
           <line x1="90" y1="254" x2="310" y2="254" pathLength="1" className="ia-slab ia-draw ia-d-slab" />
           <path d="M90 470V150H310V470" pathLength="1" className="ia-stroke ia-wall ia-draw ia-d-building" />
           <g className="ia-f-s1">
-            <text x="78" y="466" className="ia-floor ia-floor--zero">0</text>
-            <text x="96" y="464" className="ia-label ia-label--soft">PLANTA BAJA</text>
-            <text x="78" y="412" className="ia-floor">1°</text>
-            <text x="78" y="358" className="ia-floor">2°</text>
-            <text x="78" y="304" className="ia-floor">3°</text>
-            <text x="78" y="250" className="ia-floor">4°</text>
+            <text x="78" y="466" className="ia-floor ia-floor--zero">
+              0
+            </text>
+            <text x="96" y="464" className="ia-label ia-label--soft">
+              PLANTA BAJA
+            </text>
+            <text x="78" y="412" className="ia-floor">
+              1°
+            </text>
+            <text x="78" y="358" className="ia-floor">
+              2°
+            </text>
+            <text x="78" y="304" className="ia-floor">
+              3°
+            </text>
+            <text x="78" y="250" className="ia-floor">
+              4°
+            </text>
           </g>
 
           <g className="ia-f-s2">
@@ -72,27 +84,42 @@ export function IngenieriaAnimation() {
             <rect x="181" y="151" width="58" height="362" className="ia-shaft-tint" />
           </g>
           <path d="M180 150V514H240V150" pathLength="1" className="ia-stroke ia-draw ia-d-shaft" />
-          <path d="M176 150V122H244V150" pathLength="1" className="ia-stroke ia-draw ia-d-room" />
+          <path d="M176 150V94H244V150" pathLength="1" className="ia-stroke ia-draw ia-d-room" />
 
           <g className="ia-f-s3">
-            <rect x="181" y="151" width="58" height="59" className="ia-zone" />
+            <rect x="181" y="151" width="58" height="103" className="ia-zone" />
             <rect x="181" y="471" width="58" height="42" className="ia-zone" />
-            <path d="M314 254H344M314 470H344M314 514H344" className="ia-ext" />
+            <path d="M244 150H344M314 254H344M314 470H344M314 514H344" className="ia-ext" />
+            <line x1="336" y1="150" x2="336" y2="254" pathLength="1" className="ia-dim ia-draw ia-d-dim" />
+            <path d="M331 155L341 145" className="ia-dim" />
+            <text x="352" y="202" transform="rotate(-90 352 202)" className="ia-label ia-label--mid">
+              SOBRE RECORRIDO
+            </text>
             <line x1="336" y1="254" x2="336" y2="470" pathLength="1" className="ia-dim ia-draw ia-d-dim" />
             <path d="M331 259L341 249M331 475L341 465" className="ia-dim" />
-            <text x="352" y="362" transform="rotate(-90 352 362)" className="ia-label ia-label--mid">RECORRIDO</text>
+            <text x="352" y="362" transform="rotate(-90 352 362)" className="ia-label ia-label--mid">
+              RECORRIDO ÚTIL
+            </text>
             <line x1="336" y1="470" x2="336" y2="514" pathLength="1" className="ia-dim ia-draw ia-d-dim" />
             <path d="M331 519L341 509" className="ia-dim" />
-            <text x="346" y="490" className="ia-label ia-label--sm">BAJO</text>
-            <text x="346" y="500" className="ia-label ia-label--sm">RECORRIDO</text>
-            <path d="M176 136H150" className="ia-dim" />
-            <text x="146" y="139" className="ia-label ia-label--end">SALA DE MÁQUINAS</text>
-            <path d="M184 180H156L146 168H140" className="ia-dim" />
-            <text x="136" y="171" className="ia-label ia-label--end">SOBRE RECORRIDO</text>
+            <text x="346" y="490" className="ia-label ia-label--sm">
+              BAJO
+            </text>
+            <text x="346" y="500" className="ia-label ia-label--sm">
+              RECORRIDO
+            </text>
+            <path d="M176 120H150" className="ia-dim" />
+            <text x="146" y="123" className="ia-label ia-label--end">
+              SALA DE MÁQUINAS
+            </text>
             <path d="M184 335H154L142 321H136" className="ia-dim" />
-            <text x="132" y="324" className="ia-label ia-label--end">HUECO</text>
+            <text x="132" y="324" className="ia-label ia-label--end">
+              HUECO
+            </text>
             <path d="M180 500H160L152 508" className="ia-dim" />
-            <text x="148" y="511" className="ia-label ia-label--end">FOSO</text>
+            <text x="148" y="511" className="ia-label ia-label--end">
+              FOSO
+            </text>
           </g>
 
           <line x1="187" y1="514" x2="187" y2="150" pathLength="1" className="ia-rail ia-draw ia-d-rails" />

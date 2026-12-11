@@ -9,8 +9,10 @@
   const mk = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const rectD = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}Z`;
   const circD = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  // eslint-disable-next-line no-unused-vars
   const rrD = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const LOGO = '/logo/ads-logo-nav.png';
 
   const CSS = `
 .ads-bp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
@@ -48,6 +50,7 @@
     }
     dimH(x1, x2, y, l) { this.line(x1, y, x2, y, 'dm'); this.line(x1 - 5, y + 5, x1 + 5, y - 5, 'dm'); this.line(x2 - 5, y + 5, x2 + 5, y - 5, 'dm'); this.text((x1 + x2) / 2, y - 7, l, { c: 'dt', s: 13 }); }
     dimV(y1, y2, x, l) { this.line(x, y1, x, y2, 'dm'); this.line(x - 5, y1 + 5, x + 5, y1 - 5, 'dm'); this.line(x - 5, y2 + 5, x + 5, y2 - 5, 'dm'); this.text(x - 7, (y1 + y2) / 2, l, { c: 'dt', s: 13, r: -90 }); }
+    logo(x, y, w, h) { const e = mk('image', { href: LOGO, x, y, width: w, height: h, preserveAspectRatio: 'xMidYMid meet' }, this.g); this.items.push({ e, k: 't' }); }
     zone(x, y, w, h, l) { this.wall(x, y, w, h); this.text(x + w / 2, y + h / 2 + 4, l, { s: 11, c: 'tb' }); }
   }
 
@@ -57,13 +60,8 @@
     p.line(660, 770, 1560, 770, 'hv');
     p.line(860, 770, 860, 860); p.line(1260, 770, 1260, 860);
     p.line(860, 800, 1560, 800); p.line(860, 830, 1560, 830); p.line(1420, 830, 1420, 860);
-    // Logo ADS
-    p.path(rrD(676, 787, 56, 56, 8), 'hv');
-    p.path('M692 806V794M687 799l5-5 5 5'); p.path('M716 794v12M711 801l5 5 5-5');
-    p.rect(684, 811, 40, 26);
-    [694, 704, 714].forEach(x => { p.circ(x, 817, 2.4); p.line(x, 821, x, 834); });
-    const lg = p.text(744, 834, 'ADS', { a: 'start', s: 50 }); lg.setAttribute('class', 'lg');
-    const tg = p.text(745, 851, 'ASCENSORES DEL SUR', { a: 'start', s: 8.5 }); tg.setAttribute('class', 'lg'); tg.style.letterSpacing = '.1em'; tg.style.fontWeight = 500;
+    // Logo ADS (el archivo real de la marca)
+    p.logo(692, 777, 136, 76);
     p.text(870, 790, 'DIBUJO', { a: 'start', s: 11 }); p.text(940, 790, 'INGENIERÍA ADS · PLANTA LANÚS', { a: 'start', s: 12, c: 'tb' });
     p.text(870, 820, 'OBRA', { a: 'start', s: 11 }); p.text(940, 820, 'PROYECTO DE INSTALACIÓN', { a: 'start', s: 12, c: 'tb' });
     p.text(1270, 790, 'PLANO', { a: 'start', s: 11 }); p.text(1270, 820, 'REVISIÓN  0', { a: 'start', s: 11 });
@@ -81,7 +79,7 @@
     function planta(p) { // Planta de pasadizo – cabina
       p.wall(850, 115, 520, 35); p.wall(850, 150, 35, 525); p.wall(1335, 150, 35, 525);
       p.wall(850, 675, 140, 35); p.wall(1230, 675, 140, 35);
-      p.dimH(885, 1335, 92, 'INTERIOR PASADIZO: 1500'); p.dimV(150, 675, 822, 'INTERIOR PASADIZO: 1750');
+      p.dimH(885, 1335, 92, 'ANCHO DE PASADIZO: 1500'); p.dimV(150, 675, 822, 'PROFUNDIDAD DE PASADIZO: 1800');
       p.rect(930, 162, 360, 34); p.line(945, 179, 1275, 179);
       p.rect(915, 170, 15, 18); p.rect(1290, 170, 15, 18);
       p.text(1110, 175, 'CONTRAPESO', { s: 11 });
@@ -110,49 +108,71 @@
       p.rect(1213, 480, 30, 110); p.line(1213, 535, 1243, 535);
       p.rect(1083, 330, 14, 335);
       p.rect(1000, 410, 178, 240, 'hv'); p.line(990, 410, 990, 650); p.line(995, 410, 995, 650);
-      p.wall(1120, 285, 70, 40); p.text(1155, 278, 'VOLUMEN DE RESGUARDO', { s: 9 });
-      p.text(1045, 540, 'CABINA', { s: 18, c: 'tb', r: -90 }); p.text(1136, 560, 'BASTIDOR', { s: 13, r: -90 });
+      p.text(1045, 540, 'CABINA', { s: 18, c: 'tb', r: -90 }); p.text(1113, 560, 'BASTIDOR', { s: 13, r: -90 });
       p.text(1230, 640, 'CONTRAPESO', { s: 11, r: -90 });
-      p.dimV(262, 650, 895, 'CLARO SUPERIOR 3600');
+      p.dimV(262, 650, 895, 'CLARO SUPERIOR 3800');
       p.line(1060, 150, 950, 135, 'dm'); p.text(948, 128, 'POLEA TRACCIÓN Ø520', { s: 12, a: 'end', c: 'dt' });
       p.line(1222, 182, 1290, 160, 'dm'); p.text(1294, 156, 'POLEA DESVÍO Ø400', { s: 12, a: 'start', c: 'dt' });
       p.text(910, 690, 'ÚLTIMA PARADA', { s: 11 });
       rotulo(p, 'DETALLE CLARO SUPERIOR', '0002-S-ADS-R.0', '1 : 30', 2);
     },
-    function sala(p) { // Sala de máquinas
-      p.wall(880, 80, 460, 25); p.wall(1315, 105, 25, 560); p.wall(880, 665, 460, 25);
-      p.wall(880, 105, 25, 415); p.wall(880, 640, 25, 25);
-      p.dimH(905, 1315, 60, '2200 (LADO MÍNIMO)'); p.dimV(105, 665, 1385, '(**) SEGÚN DISPOSICIÓN');
-      p.dash('M990 150H1230V460H990Z');
-      p.zone(925, 200, 80, 120, 'ÁREA 4'); p.zone(1215, 185, 85, 115, 'ÁREA 5');
-      p.zone(1030, 385, 100, 85, 'ÁREA 3'); p.zone(1165, 400, 130, 140, 'ÁREA 2'); p.zone(1100, 565, 95, 80, 'ÁREA 1');
-      p.rect(1060, 195, 70, 170, 'hv'); p.rect(1070, 215, 50, 130);
-      p.rect(1135, 220, 24, 120); p.rect(1166, 240, 20, 80);
-      p.text(1095, 280, 'MÁQUINA', { s: 18, c: 'tb', r: -90 });
-      p.rect(1018, 230, 12, 60);
-      p.path('M880 520H760'); p.path('M760 520A120 120 0 0 0 880 640', 'dm');
-      p.circ(1000, 530, 12); p.path('M988 530H1012M1000 518V542');
-      p.path('M912 590l16 9-16 9z', 'ac');
-      p.text(925, 135, 'SALA DE MÁQUINAS', { s: 18, a: 'start', c: 'tb' });
-      p.text(925, 152, 'ALTURA LIBRE 2100 · USO EXCLUSIVO', { s: 10, a: 'start' });
-      p.text(820, 590, 'PUERTA 800 × 2000', { s: 11 }); p.text(820, 604, 'ABRE HACIA AFUERA', { s: 9 });
-      p.text(1230, 575, 'TABLERO DE CONTROL', { s: 9 });
-      rotulo(p, 'SALA DE MÁQUINAS ASCENSOR', '0003-S-ADS-R.0', '1 : 25', 3);
+    function sala(p) { // Sala de máquinas (a modo representativo, según plano tipo ADS)
+      // Muros con ventilación (arriba y abajo) y puerta (abajo a la derecha)
+      p.wall(840, 130, 60, 18); p.wall(1000, 130, 380, 18);
+      p.wall(840, 148, 18, 417); p.wall(1362, 148, 18, 417);
+      p.wall(840, 565, 90, 18); p.wall(1030, 565, 210, 18); p.wall(1320, 565, 60, 18);
+      p.rect(900, 130, 100, 18); p.line(900, 139, 1000, 139);
+      p.rect(930, 565, 100, 18); p.line(930, 574, 1030, 574);
+      p.text(950, 120, 'VENTILACIÓN FIJA · 0,30 M² MÍN.', { s: 9 });
+      p.text(980, 600, 'VENTILACIÓN FIJA · 0,30 M² MÍN.', { s: 9 });
+      p.dimH(858, 1362, 86, 'MÍNIMO 3100'); p.dimV(148, 565, 1420, 'MÍNIMO 2600');
+      // Proyección del pasadizo
+      p.dash('M1170 148V380H858');
+      // Máquina sobre bancada, regulador y gancho de izaje
+      p.rect(905, 215, 210, 86, 'hv'); p.rect(915, 225, 190, 66);
+      p.wall(945, 240, 105, 42);
+      p.rect(1062, 238, 26, 46); p.circ(1075, 261, 9);
+      p.text(1000, 318, 'MÁQUINA', { s: 13, c: 'tb' });
+      p.rect(902, 168, 30, 14); p.circ(917, 175, 4); p.text(950, 179, 'REG. Ø300', { s: 9, a: 'start' });
+      p.circ(1135, 262, 7, 'ac'); p.line(1142, 262, 1160, 262, 'dm');
+      p.text(1166, 258, 'GANCHO DE IZAJE', { s: 9, a: 'start' }); p.text(1166, 270, '2500 KG', { s: 9, a: 'start' });
+      // Termostato y extractor
+      p.rect(990, 345, 20, 20); p.text(1018, 359, 'TERMOSTATO A 35 °C', { s: 9, a: 'start' });
+      p.circ(873, 360, 9); p.line(864, 360, 882, 360); p.line(882, 360, 990, 355, 'dm');
+      p.text(830, 360, 'EXTRACTOR', { s: 9, r: -90 });
+      // Iluminación
+      p.circ(1090, 445, 11); p.path('M1082 437L1098 453M1098 437L1082 453');
+      p.text(1108, 449, 'ILUMINACIÓN 15 W/M²', { s: 9, a: 'start' });
+      // Control de maniobras, extintor y tablero de fuerza motriz
+      p.rect(1328, 300, 30, 120, 'hv'); p.text(1346, 360, 'CONTROL DE MANIOBRAS', { s: 9, r: -90 });
+      p.path('M1300 440l9 20h-18z', 'ac'); p.text(1282, 456, 'EXTINTOR CO2 5 KG', { s: 9, a: 'end' });
+      p.rect(1150, 538, 44, 24); p.text(1172, 554, 'TFM', { s: 10, c: 'tb' });
+      p.dimH(1194, 1240, 528, '<500');
+      // Puerta metálica incombustible, abre hacia afuera
+      p.line(1320, 583, 1320, 663, 'hv'); p.path('M1240 583A80 80 0 0 0 1320 663', 'dm');
+      p.text(1334, 640, 'PUERTA 800 × 2000 MÍN.', { s: 10, a: 'start' });
+      p.text(1334, 654, 'METÁLICA INCOMBUSTIBLE', { s: 9, a: 'start' });
+      // Condiciones
+      p.text(858, 690, 'SUPERFICIE: 3 VECES LA DEL PASADIZO (MÁX. 8 M² POR MÁQUINA)', { s: 11, a: 'start' });
+      p.text(858, 708, 'ALTURA LIBRE 2000 MÍN. · SE UBICA ARRIBA DEL PASADIZO', { s: 11, a: 'start' });
+      rotulo(p, 'SALA DE MÁQUINAS (REPRESENTATIVA)', '0003-S-ADS-R.0', '1 : 50', 3);
     },
     function puerta(p) { // Puertas de piso
       p.rect(930, 130, 220, 525, 'hv'); p.rect(930, 130, 220, 60);
       p.line(960, 190, 960, 650); p.line(1120, 190, 1120, 650);
       p.line(1040, 190, 1040, 645, 'hv'); p.line(960, 645, 1120, 645);
-      p.path('M985 400h22v-6l12 10-12 10v-6h-22z', 'ac'); p.path('M1060 400h22v-6l12 10-12 10v-6h-22z', 'ac');
+      p.path('M985 520h22v-6l12 10-12 10v-6h-22z', 'ac'); p.path('M1060 520h22v-6l12 10-12 10v-6h-22z', 'ac');
       p.rect(934, 395, 22, 16); p.circ(945, 428, 6);
       p.dash('M870 655H1440');
-      p.dimV(130, 655, 898, 'DINTELES 2250'); p.dimV(190, 655, 1185, '2000'); p.dimH(930, 1150, 700, '1040');
+      p.dash('M870 123H1170'); p.text(1176, 126, 'SIN VIGAS DEBAJO', { s: 9, a: 'start' });
+      p.dimV(123, 655, 898, '2250 LIBRES PARA AMURAR'); p.dimV(190, 655, 1185, '2000'); p.dimH(930, 1150, 700, '1040');
       p.path('M1300 655V180M1310 655V180M1320 655V160');
       p.path('M1320 160h18v-28h-12v8'); p.line(1300, 180, 1320, 180);
       p.wall(1320, 655, 110, 35); p.line(1300, 655, 1300, 745); p.line(1300, 745, 1310, 750);
-      p.dimV(160, 655, 1262, '2222'); p.dimV(655, 745, 1280, '700');
-      p.text(1110, 168, 'INDICADOR · BOTÓN LLAMADA', { s: 10 }); p.text(1445, 650, 'NPT', { s: 11, a: 'start' });
-      p.text(1380, 715, 'GUARDAPIÉ', { s: 10 });
+      p.dimV(132, 655, 1262, '2222 MARCO');
+      p.text(964, 407, 'INDICADOR', { s: 9, a: 'start' }); p.text(964, 432, 'BOTÓN DE LLAMADA', { s: 9, a: 'start' });
+      p.text(1445, 650, 'NPT', { s: 11, a: 'start' });
+      p.text(1308, 718, 'GUARDAPIÉ', { s: 10, a: 'start' });
       rotulo(p, 'DETALLE PUERTAS DE PISO', '0004-D-ADS-R.0', '1 : 20', 4);
     }
   ];

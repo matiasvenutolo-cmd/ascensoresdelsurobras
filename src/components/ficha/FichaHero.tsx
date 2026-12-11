@@ -24,7 +24,7 @@ export function FichaHero({
   direccion: string
   chips: string[]
   datos: Dato[]
-  /** Elemento propio de la ficha sobre la foto (ej. el indicador de piso en gran altura). */
+  /** Elemento propio de la ficha sobre la foto (ej. el indicador de piso en altura). */
   extra?: ReactNode
 }) {
   return (

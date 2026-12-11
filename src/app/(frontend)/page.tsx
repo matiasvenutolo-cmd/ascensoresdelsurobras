@@ -52,6 +52,7 @@ export default function Home() {
               <h2 className="section-title">
                 La oferta más amplia de soluciones. <span className="orange">Mirala en obras reales.</span>
               </h2>
+              <p className="ga-dato">Algunos ejemplos.</p>
             </div>
           </div>
           <ObrasCatalogo items={CATALOGO} filtros={FILTROS} />

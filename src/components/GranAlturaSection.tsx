@@ -2,8 +2,6 @@ import { EDIFICIOS_ALTURA } from '@/data/edificiosAltura'
 import { itemDeEdificio } from '@/data/catalogo'
 import { GranAlturaGrilla } from './GranAlturaGrilla'
 
-const paradas = EDIFICIOS_ALTURA.flatMap((e) => String(e.paradas).match(/\d+/g)?.map(Number) ?? [])
-
 export function GranAlturaSection() {
   if (EDIFICIOS_ALTURA.length === 0) return null
 
@@ -13,11 +11,9 @@ export function GranAlturaSection() {
         <div>
           <div className="label">Nuestro diferencial</div>
           <h2 className="section-title">
-            Proveedores especializados para <span className="orange">edificios de gran altura.</span>
+            Proveedores especializados para <span className="orange">edificios de altura.</span>
           </h2>
-          <p className="ga-dato">
-            <b>{EDIFICIOS_ALTURA.length} torres</b> de {Math.min(...paradas)} a {Math.max(...paradas)} paradas.
-          </p>
+          <p className="ga-dato">Algunos ejemplos.</p>
         </div>
       </div>
       <GranAlturaGrilla torres={EDIFICIOS_ALTURA.map((e) => ({ estado: e.estado, item: itemDeEdificio(e) }))} />

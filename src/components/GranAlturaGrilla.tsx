@@ -11,7 +11,7 @@ const GRUPOS: { estado: Estado; nombre: string }[] = [
   { estado: 'en-obra', nombre: 'En obra' },
 ]
 
-/** Torres de gran altura en dos grupos (pedido del cliente), con el mismo filtro que el catálogo de obras. */
+/** Edificios de altura en dos grupos (pedido del cliente), con el mismo filtro que el catálogo de obras. */
 export function GranAlturaGrilla({ torres }: { torres: { estado: Estado; item: ItemCatalogo }[] }) {
   const [estado, setEstado] = useState<Estado>('terminado')
   const visibles = torres.filter((t) => t.estado === estado)
@@ -28,7 +28,6 @@ export function GranAlturaGrilla({ torres }: { torres: { estado: Estado; item: I
             onClick={() => setEstado(g.estado)}
           >
             {g.nombre}
-            <small>{torres.filter((t) => t.estado === g.estado).length}</small>
           </button>
         ))}
       </div>

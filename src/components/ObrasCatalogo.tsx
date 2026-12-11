@@ -38,7 +38,6 @@ export function ObrasCatalogo({ items, filtros }: { items: ItemCatalogo[]; filtr
     <div className="cat">
       <div className="cat-filtros" role="group" aria-label="Filtrar obras por tipo de equipo">
         {[{ slug: 'todas', nombre: 'Todas' } as Filtro, ...filtros].map((f) => {
-          const n = items.filter((it) => enFamilia(it, f.slug)).length
           return (
             <button
               key={f.slug}
@@ -48,7 +47,6 @@ export function ObrasCatalogo({ items, filtros }: { items: ItemCatalogo[]; filtr
               onClick={() => elegirFamilia(f.slug)}
             >
               {f.nombre}
-              <small>{n}</small>
             </button>
           )
         })}
@@ -86,7 +84,7 @@ export function ObrasCatalogo({ items, filtros }: { items: ItemCatalogo[]; filtr
       {resto > 0 && (
         <div className="cat-mas">
           <button type="button" className="btn btn-outline-blue" onClick={() => setTodas(true)}>
-            Ver {resto} {resto === 1 ? 'obra más' : 'obras más'}
+            Ver más obras
           </button>
         </div>
       )}

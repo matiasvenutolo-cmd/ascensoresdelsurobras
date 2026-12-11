@@ -1,25 +1,48 @@
 import { WrenchIcon, PowerIcon, ShieldCheckIcon, HeadsetIcon } from './icons'
-import { Planos } from './Planos'
 import { ProcesoCard } from './ProcessSection'
 
 const PILARES = [
   { titulo: 'Calidad', texto: 'Procesos, proveedores y experiencia puestos al servicio de una solución confiable.' },
   { titulo: 'Seguridad', texto: 'Diseño y ejecución con foco en la seguridad de las personas y del equipo técnico.' },
-  { titulo: 'Normativa', texto: 'Una condición de proyecto, no una revisión de último momento.' },
+  {
+    titulo: 'Normativa',
+    texto: 'Nuestros equipos cumplen con las normas vigentes y de aplicación en el ámbito de la instalación.',
+  },
   {
     titulo: 'Experiencia',
     texto: 'Más de tres décadas trabajando en transporte vertical y desarrollando soluciones a medida.',
   },
 ]
 
+/** Sitio de la unidad de mantenimiento (ADS service). */
+const SERVICE_URL = 'https://ascensoresdelsur.com.ar/site/'
+
 const POSTVENTA = [
   { titulo: 'Instalación', texto: 'Montaje del equipo en obra.', Icono: WrenchIcon },
   { titulo: 'Puesta en marcha', texto: 'Pruebas y entrega del equipo funcionando.', Icono: PowerIcon },
-  { titulo: 'Garantía de 1 año', texto: 'Respaldo durante el primer año.', Icono: ShieldCheckIcon, destacado: true },
-  { titulo: 'Servicio postventa', texto: 'Seguimos presentes después de la entrega.', Icono: HeadsetIcon, destacado: true },
+  {
+    titulo: 'Garantía',
+    texto: 'Comprometidos con la buena calidad en la prestación de nuestros equipos.',
+    Icono: ShieldCheckIcon,
+    destacado: true,
+  },
+  {
+    titulo: 'Servicio postventa',
+    texto: (
+      <>
+        Seguimos presentes después de la entrega con nuestro{' '}
+        <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer">
+          servicio de mantenimiento
+        </a>
+        .
+      </>
+    ),
+    Icono: HeadsetIcon,
+    destacado: true,
+  },
 ]
 
-/** La empresa y cómo trabajamos, en una sola sección: presentación + plano, etapas, postventa y pilares. */
+/** La empresa y cómo trabajamos, en una sola sección: presentación, etapas, postventa y pilares. */
 export function StatementSection() {
   return (
     <section className="section statement" id="empresa">
@@ -31,7 +54,6 @@ export function StatementSection() {
           </h2>
           <p className="statement-lead">Más de 30 años transformando requerimientos técnicos en soluciones a medida.</p>
         </div>
-        <Planos className="emp-plano" theme="paper" crop="sheet" />
       </div>
 
       <ProcesoCard />
@@ -61,7 +83,6 @@ export function StatementSection() {
           ))}
         </div>
       </div>
-
     </section>
   )
 }
