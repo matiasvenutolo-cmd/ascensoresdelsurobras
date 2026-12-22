@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { getServerURL } from '@/lib/getURL'
+import { SITE } from '@/data/site'
 import { TRABAJOS } from '@/data/trabajos'
 import { EDIFICIOS_ALTURA } from '@/data/edificiosAltura'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getServerURL()
+  const base = SITE.url
 
   const staticRoutes = ['', '/privacidad'].map((path) => ({
     url: `${base}${path}`,

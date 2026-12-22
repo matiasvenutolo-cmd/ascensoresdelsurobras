@@ -3,6 +3,13 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // La dirección de prueba pasa a la definitiva, conservando la ruta.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ascensoresdelsurobras.vercel.app' }],
+        destination: 'https://obras.ascensoresdelsur.com.ar/:path*',
+        permanent: true,
+      },
       { source: '/nosotros', destination: '/', permanent: true },
       { source: '/servicios', destination: '/', permanent: true },
       { source: '/certificaciones', destination: '/', permanent: true },

@@ -14,7 +14,7 @@ export const SITE = {
   coberturaAmbaDetalle: 'CABA y Zona Sur',
   coberturaRegion: 'Costa Atlántica',
   coberturaCosta: ['Pinamar', 'Villa Gesell', 'Mar de las Pampas', 'Mar Azul'],
-  url: 'https://ascensoresdelsurobras.vercel.app',
+  url: 'https://obras.ascensoresdelsur.com.ar',
   mostrarProyectoEspecial: false,
   instagram: '',
   facebook: '',
