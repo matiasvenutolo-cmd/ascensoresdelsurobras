@@ -27,6 +27,25 @@ const rango = (desde: number, hasta: number) => Array.from({ length: hasta - des
 // Fotos: material entregado por el cliente en diciembre 2026 (carpeta de Drive), una carpeta por equipo.
 // Orden: primero las obras que el cliente marcó como prioritarias, después el resto.
 export const TRABAJOS: Trabajo[] = [
+  // Obra nueva enviada por el cliente el 23/12/2026 (fotos del 18/12/2026).
+  {
+    slug: 'salta-n-1652',
+    titulo: 'Salta N° 1652',
+    direccion: 'Salta N° 1652',
+    localidad: 'Lanús Este',
+    categorias: ['ascensores-sin-sala-de-maquinas'],
+    fotos: 11,
+    equipos: [
+      {
+        resumen: 'Instalación de un ascensor sin sala de máquinas',
+        paradas: 9,
+        cargaUtilKg: 450,
+        velocidadMpm: 60,
+        detalle:
+          'A cables de acero. Terminación de cabina con frente y detalles en acero inoxidable. Puertas de 2 hojas en acero inoxidable en Planta Baja, resto de los pisos en epoxi. Botonera de cabina vidriada con módulos físicos.',
+      },
+    ],
+  },
   {
     slug: 'riobamba-n-147',
     titulo: 'Riobamba N° 147',
